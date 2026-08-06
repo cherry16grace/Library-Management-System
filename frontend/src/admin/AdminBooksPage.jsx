@@ -49,10 +49,12 @@ useEffect(() => {
     searchTimeoutRef.current = window.setTimeout(async () => {
       try {
         setSearchError("");
+        const rawUrl = import.meta.env.VITE_API_URL || "https://library-management-system-1-3b9m.onrender.com";
+        const apiUrl = rawUrl.replace(/\/+$/, "");
         const response = await fetch(
-          (`${import.meta.env.VITE_API_URL}/students/search-by-roll?roll=${encodeURIComponent(
+          `${apiUrl}/api/students/search-by-roll?roll=${encodeURIComponent(
             issueForm.rollNumber.trim(),
-          )}`),
+          )}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("library-auth-token")}`,

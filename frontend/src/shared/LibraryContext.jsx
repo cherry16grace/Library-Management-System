@@ -522,7 +522,8 @@ const createManualRecord = (issue, fineSettings) => ({
   liveFine: !issue.returnedOn ? getFineAmount(issue, fineSettings) : 0,
 });
 
-const API_BOOKS_URL = `${import.meta.env.VITE_API_URL}/api/books`;
+const RAW_API_URL = import.meta.env.VITE_API_URL || "https://library-management-system-1-3b9m.onrender.com";
+const API_BOOKS_URL = `${RAW_API_URL.replace(/\/+$/, "")}/api/books`;
 
 const getHeaders = () => {
   const token = localStorage.getItem("library-auth-token");

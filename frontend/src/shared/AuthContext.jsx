@@ -7,7 +7,8 @@ import {
 const AuthContext = createContext(null);
 const SESSION_KEY = 'library-auth-session';
 const TOKEN_KEY = 'library-auth-token';
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
+const RAW_API_URL = import.meta.env.VITE_API_URL || "https://library-management-system-1-3b9m.onrender.com";
+const API_BASE_URL = `${RAW_API_URL.replace(/\/+$/, "")}/api/auth`;
 const defaultAccounts = [];
 
 
@@ -215,7 +216,7 @@ export const AuthProvider = ({children})=>{
       return {
         ok: false,
         error:
-          "Server connection failed. Please ensure the backend is running on import.meta.env.VITE_API_URL",
+          `Server connection failed. Please ensure the backend is running at ${RAW_API_URL}`,
       };
     }
   };
