@@ -6,7 +6,7 @@ import authRouter from './routes/authRoutes.js';
 import studentRouter from './routes/studentRoutes.js';
 import bookRouter from './routes/bookRoutes.js';
 
-const PORT = 5000;
+console.log(`server started http://localhost:${PORT}`);
 const app = express();
 
 app.use(cors());
