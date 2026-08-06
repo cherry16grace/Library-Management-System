@@ -33,16 +33,7 @@ export async function registerUser(req,res) {
             lowerCaseAlphabets:false,
             specialChars:false
         });
-        try{
-            await sendOtp(email,otp);
-
-        }
-        catch(emailError){
-            console.log("Error sending OTP email",emailError);
-            return res.status(500).json({
-                message:"Failed to send OTP email. Please try again"
-            });
-        }
+        await sendOtp(email, otp);
         const hashedpassword = await bcrypt.hash(password,10);
         const otpExpiry = new Date(Date.now()+5*60*1000);
         const studentId = `ST-${uuidv4().slice(0,8).toUpperCase()}`
