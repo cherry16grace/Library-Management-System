@@ -7,14 +7,17 @@ const sendOtp = async (email, otp) => {
             return;
         }
         const transporter = createTransport({
-            service: "gmail",
+            host: "smtp.gmail.com",
+            port: 465,
+            secure: true,
+            family: 4, 
             auth: {
                 user: process.env.EMAIL_USER,
                 pass: process.env.EMAIL_PASS
             },
-            connectionTimeout: 3000,
-            greetingTimeout: 3000,
-            socketTimeout: 3000
+            connectionTimeout: 15000,
+            greetingTimeout: 15000,
+            socketTimeout: 15000
         });
         await transporter.sendMail({
             from: process.env.EMAIL_USER,
